@@ -14,7 +14,8 @@
   if (is.null(m)) {
     m <- 0
   }
-  pre_proc <- pre_process(trainY, trainZ, C, MN, intercept)
+  # BGR has its own intercept and prior mean, so its data are used as they are
+  pre_proc <- pre_process(trainY, trainZ, C, MN && group != "BGR", intercept && group != "BGR")
 
   if (separate_lambdas) {
     if (is.vector(lambda)) {

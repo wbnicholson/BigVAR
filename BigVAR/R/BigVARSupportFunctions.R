@@ -1303,9 +1303,10 @@ BVARLitterman <- function(Y, Z, p, tau, mu, H, iRW) {
 
     ZZinv <- solve(t(Zprior) %*% Zprior + t(Z) %*% Z)
     ZY <- t(Zprior) %*% Yprior + t(Z) %*% Y
-    beta <- ZZinv %*% ZY
+    beta <- t(ZZinv %*% ZY)
 
-    return(t(beta))
+    # the intercept is the last column above, but the first column everywhere else in the package
+    return(cbind(beta[, ncol(beta)], beta[, -ncol(beta), drop = FALSE]))
 
 }
 
