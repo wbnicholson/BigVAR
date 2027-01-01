@@ -813,7 +813,7 @@ setMethod(f = "cv.BigVAR", signature = "BigVAR", definition = function(object) {
         msfe_index <- v - (T1 - h)
 
         temp_results <- refine_and_forecast(beta, as.matrix(eZ), trainZ, trainY, ZFull$Y[v + h - 1, , drop = F], lambda = lambda,
-                                            h = h, recursive = recursive, MN = MN, RVAR = RVAR, refit_fraction = refit_fraction, separate_lambdas = separate_lambdas,
+                                            h = h, recursive = recursive, MN = MN && group != "BGR", RVAR = RVAR, refit_fraction = refit_fraction, separate_lambdas = separate_lambdas,
                                             inds = NULL, loss = loss, delta = delta, k = k, p = p, k1 = k1, s = s, oos = FALSE)
         if (separate_lambdas) {
             MSFE[msfe_index, , ] <- temp_results$MSFE
@@ -1165,7 +1165,7 @@ setMethod(f = "BigVAR.Eval", signature = "BigVAR.intermediate", definition = fun
         activeset <- temp$activeset
         msfe_index <- v - (T2 - h) - 1
         temp_results <- refine_and_forecast(beta, as.matrix(eZ), trainZ, trainY, ZFull$Y[v + h - 1, , drop = FALSE], lambda = lambda,
-                                            h = h, recursive = recursive, MN = MN, RVAR = RVAR, refit_fraction = refit_fraction, separate_lambdas = separate_lambdas,
+                                            h = h, recursive = recursive, MN = MN && group != "BGR", RVAR = RVAR, refit_fraction = refit_fraction, separate_lambdas = separate_lambdas,
                                             C = C, inds = NULL, loss = loss, delta = delta, k = k, p = p, k1 = k1, s = s, oos = !rolling_oos)
         
         if (!rolling_oos) {
